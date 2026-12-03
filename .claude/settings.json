@@ -428,7 +428,11 @@
       "WebFetch(domain:andymark.com)",
       "Bash(ssh -o BatchMode=yes nepihost@192.168.179.103 'lsusb -t 2>/dev/null; echo; for d in /sys/bus/usb/devices/*; do [ -f $d/idVendor ] && [ \"$\\(cat $d/idVendor\\)\" = 2b03 ] && echo \"$\\(basename $d\\): $\\(cat $d/product\\) speed=$\\(cat $d/speed\\) Mb/s\"; done')",
       "Bash(ssh -o BatchMode=yes nepihost@192.168.179.103 '\\(journalctl -k --since \"-40min\" --no-pager 2>/dev/null\\) | grep -iE \"uvc|usb 4-1|usb 3-1|xhci|-71|-32|EPROTO|over-current|reset\" | grep -v \"Modules linked\" | cut -c1-200 | tail -15; echo \"--- modprobe.d:\"; grep -rn \"uvc\" /etc/modprobe.d/ /lib/modprobe.d/ 2>/dev/null; cat /proc/cmdline | tr \" \" \"\\\\n\" | grep -i uvc; echo \"--- uptime/load:\"; uptime')",
-      "WebFetch(domain:bluerobotics.com)"
+      "WebFetch(domain:bluerobotics.com)",
+      "WebFetch(domain:cerulean-sonar.gitbook.io)",
+      "WebFetch(domain:docs.bluerobotics.com)",
+      "Bash(curl -sSL --max-time 30 -o Ping360Visualizer.qml https://raw.githubusercontent.com/bluerobotics/ping-viewer/master/qml/Ping360Visualizer.qml)",
+      "Bash(curl -sSL --max-time 30 -o Ping360ControlPanel.qml https://raw.githubusercontent.com/bluerobotics/ping-viewer/master/qml/Ping360ControlPanel.qml)"
     ],
     "additionalDirectories": [
       "/home/production/nepi_engine_ws/.claude/sessions",
