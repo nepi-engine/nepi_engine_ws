@@ -16,6 +16,7 @@
 # ====================
 # - mailto:nepi@numurus.com
 #
+sudo -v 
 
 dclean=$1
 echo $dclean
@@ -196,7 +197,14 @@ echo "--------------------------------------------"
 echo "DEPLOYING CONFIG UPDATES"
 echo ""
 
-
+sudo sudo mkdir ${SCFG}/patch 2>/dev/null
+patch_folder=${SCFG}/patch
+if [ -n "$(find "$patch_folder" -maxdepth 0 -type d -empty 2>/dev/null)" ]; then
+  echo "No NEPI patches found"
+else
+  echo "Deleting NEPI Patches in System Config"
+  sudo rm -r ${SCFG}/patch/* 2>/dev/null
+fi
 
 echo "Updating NEPI System Config files from ${SOURCE_FOLDER}/nepi_setup/resources/etc to ${NEPI_CONFIG}/system_cfg"
   # Deploy Docker Folder
@@ -210,6 +218,10 @@ if [[ $DCLEAN -eq 1 ]]; then
   #   ssh -o StrictHostKeyChecking=no -p 22 -i ${NEPI_SSH_KEY} ${NEPI_DEPLOY_USERNAME}@${NEPI_TARGET_IP} \
   #   "sudo -S systemctl stop nepi_docker && sudo -S bash ${NEPI_CONFIG}/docker_cfg/nepi_docker_stop.sh"
   # fi
+
+
+
+
 
 
   echo "Clearing NEPI user config from ${NEPI_CONFIG}/system_cfg"

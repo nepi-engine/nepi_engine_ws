@@ -16,6 +16,7 @@
 # ====================
 # - mailto:nepi@numurus.com
 #
+sudo -v
 
 success=1
 
@@ -68,7 +69,14 @@ fi
 export SETUPTOOLS_USE_DISTUTILS=stdlib
 
 
-
+sudo sudo mkdir ${SCFG}/patch 2>/dev/null
+patch_folder=${SCFG}/patch
+if [ -n "$(find "$patch_folder" -maxdepth 0 -type d -empty 2>/dev/null)" ]; then
+  echo "No NEPI patches found"
+else
+  echo "Deleting NEPI Patches in System Config"
+  sudo rm -r ${SCFG}/patch/* 2>/dev/null
+fi
 
 NEPI_ENGINE_SRC_ROOTDIR=`pwd`
 HIGHLIGHT='\033[1;34m' # LIGHT BLUE
