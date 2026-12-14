@@ -16,6 +16,7 @@
 # ====================
 # - mailto:nepi@numurus.com
 #
+sudo -v 
 
 dclean=$1
 echo $dclean
