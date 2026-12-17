@@ -132,7 +132,7 @@ SOURCE_PATH=${SCRIPT_FOLDER}/src/nepi_src/${SOURCE_NAME}
 DEST_PATH=${SCRIPT_FOLDER}/nepi_${OVERIDE_NAME}
 echo "Updating SDK source from ${SOURCE_PATH} to ${DEST_PATH} "
 if [[ -d "$SOURCE_PATH" ]]; then
-        echo "Copying app files from ${source_path} to ${DEST_PATH}"
+        echo "Copying app files from ${SOURCE_PATH} to ${DEST_PATH}"
         sudo cp -r ${SOURCE_PATH}/* ${DEST_PATH}/ 
 
 fi
@@ -149,8 +149,8 @@ SOURCE_PATH=$system_source_path
 DEST_PATH=${SCRIPT_FOLDER}/nepi_${OVERIDE_NAME}
 echo "Updating SDK source from ${SOURCE_PATH} to ${DEST_PATH} "
 if [[ -d "$SOURCE_PATH" ]]; then
-        echo "Copying app files from ${source_path} to ${DEST_PATH}"
-        sudo cp -r ${source_path}/* ${DEST_PATH}/ 
+        echo "Copying app files from ${SOURCE_PATH} to ${DEST_PATH}"
+        sudo cp -r ${SOURCE_PATH}/* ${DEST_PATH}/ 
 
 fi
 
@@ -168,8 +168,8 @@ SOURCE_PATH=$system_source_path
 DEST_PATH=${SCRIPT_FOLDER}/nepi_${OVERIDE_NAME}
 echo "Updating SDK source from ${SOURCE_PATH} to ${DEST_PATH} "
 if [[ -d "$SOURCE_PATH" ]]; then
-        echo "Copying app files from ${source_path} to ${DEST_PATH}"
-        sudo cp -r ${source_path}/* ${DEST_PATH}/ 
+        echo "Copying app files from ${SOURCE_PATH} to ${DEST_PATH}"
+        sudo cp -r ${SOURCE_PATH}/* ${DEST_PATH}/ 
 
 fi
 
