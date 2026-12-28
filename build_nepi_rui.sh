@@ -255,18 +255,14 @@ if [[ -f ${NEPI_HOME}/.nvm/nvm.sh ]]; then
     source ${NEPI_HOME}/.nvm/nvm.sh
     source ./devenv.sh
     cd src/rui_webserver/rui-app/
-    RUI_KEY_PATH="/opt/nepi/nepi_rui/src/rui_webserver/rui-app/src/keys/rui_key"
-    if [[ ! -f "${RUI_KEY_PATH}" ]]; then
-        mkdir -p "$(dirname "${RUI_KEY_PATH}")"
-        python3 -c "import secrets; open('${RUI_KEY_PATH}', 'w').write(secrets.token_hex(32))"
-        echo "Generated new RUI key at ${RUI_KEY_PATH}"
-    fi
-    if [[ -f "${RUI_KEY_PATH}" ]]; then
-        export REACT_APP_RUI_KEY=$(cat "${RUI_KEY_PATH}")
-        echo "REACT_APP_RUI_KEY loaded from ${RUI_KEY_PATH}"
-    else
-        echo "WARNING: RUI key file not found at ${RUI_KEY_PATH} -- building without encryption key"
-    fi
+    # Outside rui-app, so the RUI webserver's /files route can't serve it and the
+    # chmod -R 775 above doesn't reach it. umask 077 makes the key owner-only (600).
+    RUI_KEY_PATH="/opt/nepi/nepi_rui/keys/rui_key"   # keep in sync with nepi_keys.py
+    RUI_KEY_NEW="${RUI_KEY_PATH}.new"
+    mkdir -p "$(dirname "${RUI_KEY_PATH}")"
+    ( umask 077; python3 -c "import secrets; open('${RUI_KEY_NEW}', 'w').write(secrets.token_hex(32))" )
+    export REACT_APP_RUI_KEY=$(cat "${RUI_KEY_NEW}")
+    echo "Generated new RUI key for this build"
     # Build profiles. All numbers measured on this hardware; see the
     # RUI Build Speed entry in CLAUDE.md for the full matrix.
     #
@@ -303,7 +299,13 @@ if [[ -f ${NEPI_HOME}/.nvm/nvm.sh ]]; then
     fi
 
     _rui_npm_start=$(date +%s)
-    npm run build
+    if npm run build; then
+        mv -f "${RUI_KEY_NEW}" "${RUI_KEY_PATH}"
+        echo "RUI build succeeded -- new RUI key installed at ${RUI_KEY_PATH}"
+    else
+        rm -f "${RUI_KEY_NEW}"
+        printf "${ERROR}RUI build failed -- keeping previous RUI key${CLEAR}\n"
+    fi
     _rui_npm_end=$(date +%s)
     printf "\n${HIGHLIGHT}RUI timing (%s): setup+rsync %ss | npm build %ss | total %ss${CLEAR}\n" \
         "$_rui_profile" \
@@ -315,7 +317,7 @@ if [[ -f ${NEPI_HOME}/.nvm/nvm.sh ]]; then
     # above would otherwise persist in the interactive shell and silently apply
     # to every later build in that terminal -- a one-off `RUI_RELEASE=1 ruibld`
     # would quietly turn every subsequent ruibld into a release build.
-    unset GENERATE_SOURCEMAP RUI_UNMINIFIED RUI_SKIP_LINT RUI_RELEASE _rui_profile
+    unset GENERATE_SOURCEMAP RUI_UNMINIFIED RUI_SKIP_LINT RUI_RELEASE _rui_profile REACT_APP_RUI_KEY RUI_KEY_NEW
     deactivate 2>/dev/null
     cd ${NEPI_ENGINE_SRC_ROOTDIR}
     printf "\n${HIGHLIGHT}*** NEPI RUI Build Finished *** ${CLEAR}\n"
